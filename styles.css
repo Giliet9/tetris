@@ -1,0 +1,270 @@
+/* styles.css */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #ffffff;
+    color: #808080; 
+    font-family: 'Arial', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.game-wrapper {
+    display: flex;
+    width: 100%;
+    max-width: 1000px;
+    height: 90vh;
+    background-color: #d3d3d3; 
+    border-radius: 10px;
+    padding: 20px;
+    gap: 20px;
+    position: relative;
+    justify-content: space-between; /* CHANGE: Added space-between to push controls to right */
+}
+
+.game-section {
+    background-color: #cccccc; 
+    border-radius: 8px;
+    padding: 20px;
+}
+
+/* Left Section - Title and Score */
+.left-section {
+    width: 25%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Center Section - Game Board */
+.center-section {
+    width: auto;
+    padding: 0;
+    border-radius: 0;
+    background-color: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Right Section - Controls */
+.right-section {
+    width: 25%;
+    overflow-y: auto;
+    background-color: #e0e0e0;
+    margin-right: 0; /* CHANGE: Added to align with right edge */
+    margin-left: auto; /* CHANGE: Added to push to right */
+}
+
+.copyright-info {
+    font-size: 0.5rem;
+    text-align: left;
+    color: #666;
+    margin-top: 10px;
+    line-height: 1.2;
+    max-width: 100%;
+}
+/* CHANGE: Added copyright info styling */
+
+.game-title {
+    font-size: 2.5rem;
+    text-align: center;
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    font-weight: 700;
+    letter-spacing: -1px;
+    transform: scaleY(1.2) scaleX(0.95);
+    display: inline-block;
+    position: relative;
+    padding: 5px 10px;
+    color: transparent;
+    -webkit-text-stroke: 1px #00cc00;
+    background-image: linear-gradient(to top, #ffff00, #ff9933, #ff5050);
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+/* CHANGE: Updated to match Roger Dean Tetris logo style */
+
+.play-button {
+    padding: 12px 25px;
+    font-size: 1.3rem;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-align: center;
+    font-weight: bold;
+    transition: background-color 0.3s;
+    margin: 0 auto;
+    display: block;
+    width: 80%;
+}
+
+.play-button:hover {
+    background-color: #45a049;
+}
+
+.next-piece-container, .score-container {
+    background-color: #d3d3d3; 
+    padding: 15px;
+    border-radius: 5px;
+}
+
+.next-piece-preview {
+    width: 100%;
+    aspect-ratio: 1;
+    background-color: #f0f0f0; 
+    border: 2px solid #cccccc; 
+    border-radius: 3px;
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.score-container p {
+    margin: 8px 0;
+    font-size: 1.1rem;
+}
+
+canvas#gameCanvas {
+    border: 2px solid darkgreen; /* CHANGE: Changed border color to dark green */
+    background-image: none;
+    background-color: #F3E9DC;
+}
+
+.controls-container {
+    height: 100%;
+}
+
+.controls-container h2 {
+    margin-bottom: 15px;
+    color: yellow; 
+}
+
+.controls-section {
+    margin-bottom: 20px;
+}
+
+.controls-section h3 {
+    color: #aaaaaa; 
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    
+}
+
+.controls-list p {
+    margin: 8px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+}
+
+.key {
+    background-color: #cccccc; 
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    min-width: 25px;
+    text-align: center;
+    border: 1px solid #dddddd; 
+    box-shadow: 0 2px 0 #bbbbbb; 
+}
+
+/* Game Over Overlay */
+.game-over-overlay, .pause-overlay, .countdown-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.game-over-content, .pause-content {
+    background-color: #f0f0f0;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    color: #333;
+    max-width: 80%;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.game-over-content h2, .pause-content h2 {
+    color: #ff5252;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+.game-over-content p {
+    font-size: 1.2rem;
+    margin: 10px 0;
+}
+
+#restart-button, #resume-button {
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    background-color: #fa9189;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: background-color 0.3s;
+    font-weight: bold;
+}
+
+#restart-button:hover, #resume-button:hover {
+    background-color: #ff5252;
+}
+
+/* Countdown Styling */
+.countdown-number {
+    font-size: 10rem;
+    color: white;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.7);
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+/* Responsive design */
+@media (max-width: 1024px) {
+    .game-wrapper {
+        flex-direction: column;
+        height: auto;
+        align-items: center;
+    }
+
+    .game-section {
+        width: 100%;
+    }
+
+    .center-section {
+        width: auto;
+    }
+
+    canvas#gameCanvas {
+        width: auto;
+        max-width: 100%;
+    }
+}

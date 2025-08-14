@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tetris Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-wrapper">
+        <!-- Left Column -->
+        <div class="game-section left-section">
+            <h1 class="game-title">TETRIS</h1>
+            <button id="play-button" class="play-button">PLAY</button>
+            <div class="next-piece-container">
+                <h2>Next Piece</h2>
+                <div class="next-piece-preview"></div>
+            </div>
+            <div class="score-container">
+                <p>Score: <span id="score">0</span></p>
+                <p>Level: <span id="level">1</span></p>
+                <p>Lines: <span id="lines">0</span></p>
+            </div>
+            <!-- CHANGE: Added copyright text at the bottom of the left section -->
+            <div class="copyright-info">
+                TETRIS © 1985~2025 TETRIS HOLDING. TETRIS LOGOS, TETRIS THEME SONG AND TETRIMINOS ARE TRADEMARKS OF TETRIS HOLDING. THE TETRIS TRADE DRESS IS OWNED BY TETRIS HOLDING. LICENSED TO THE TETRIS COMPANY. TETRIS GAME DESIGN BY ALEXEY PAJITNOV. TETRIS LOGO DESIGN BY ROGER DEAN. ALL RIGHTS RESERVED.
+            </div>
+        </div>
+
+        <!-- Center Column - Game Board -->
+        <div class="game-section center-section">
+            <canvas id="gameCanvas"></canvas>
+        </div>
+
+        <!-- Right Column -->
+        <div class="game-section right-section">
+            <div class="controls-container">
+                <h2>Controls</h2>
+                <div class="controls-list">
+                    <div class="controls-section">
+                        <h3>Movement</h3>
+                        <p><span class="key">←</span><span class="key">→</span> Move piece</p>
+                        <p><span class="key">↓</span> Soft drop</p>
+                        <p><span class="key">Space</span> Hard drop</p>
+                    </div>
+
+                    <div class="controls-section">
+                        <h3>Rotation</h3>
+                        <p><span class="key">↑</span><span class="key">X</span> Rotate clockwise</p>
+                        <p><span class="key">Ctrl</span><span class="key">Z</span> Rotate counter-clockwise</p>
+                    </div>
+
+                    <div class="controls-section">
+                        <h3>Special</h3>
+                        <p><span class="key">Shift</span><span class="key">C</span> Hold piece</p>
+                        <p><span class="key">Esc</span><span class="key">F1</span> Pause</p>
+                    </div>
+
+                    <div class="controls-section">
+                        <h3>Numpad</h3>
+                        <p><span class="key">8</span> Hard drop</p>
+                        <p><span class="key">4</span><span class="key">6</span> Move left/right</p>
+                        <p><span class="key">2</span> Soft drop</p>
+                        <p><span class="key">0</span> Hold piece</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
